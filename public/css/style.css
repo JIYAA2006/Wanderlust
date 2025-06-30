@@ -1,0 +1,213 @@
+body{
+    font-family:"Plus Jakarta Sans", sans-serif !important;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container{
+    flex: 1;
+}
+
+/* // navbar */
+.navbar{
+    height: 5rem;
+    background-color: white;
+}
+
+.fa-compass{
+    color:#fe424d;
+    font-size: 2rem;
+}
+
+.nav_link{
+    color: #222222 !important;
+}
+
+/* footer */
+.f-info-links a {
+    text-decoration: none;
+    color: #222222;
+}
+
+.f-info-links a:hover {
+    text-decoration: underline;
+}
+
+.f-info-links , .f-info-socials , .f-info-brand{
+    width: 100%;
+    vertical-align:middle ;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.f-info-socials i {
+    margin-right: 1rem;
+    font-size: 1.2rem;
+}
+
+
+.f-info{
+    text-align: center;
+    display: flex;
+    height: 8rem;
+    background-color: #ebebeb;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    align-items:center;
+}
+
+/* cards */
+.listing-card {
+    border: none !important;
+    margin-bottom: 2 rem;
+}
+
+.card-img-top{
+    border-radius: 1rem !important;
+    width: 100% !important;
+    object-fit: cover !important;
+
+}
+
+.card-body{
+    padding: 0 !important;
+}
+
+.card-text p{
+    font-weight:400 !important;
+}
+.listing-link{
+    text-decoration: none;
+}
+
+/* card effect */
+.card-img-overlay {
+    opacity: 0;
+}
+
+.card-img-overlay:hover{
+    opacity: 0.2;
+    background-color: white;
+}
+
+/* new page */
+.add-btn{
+    background-color: #fe424d !important;
+    border: none !important;
+}
+
+/* edit page */
+.edit-btn{
+    background-color: #fe424d !important;
+    border: none !important;
+}
+
+/* show page */
+.show-img{
+    height: 40vh;
+    
+}
+
+.btns{
+    display: flex;
+}
+
+.show-card{
+    padding-left: 0;
+    padding-right: 0;
+}
+
+/* flash message close button spacing */
+/* .alert .btn-close {
+    margin-left: 20px;
+} */
+
+/* map */
+#map {
+    height: 300px;
+    width: 500px;
+    border: 2px dashed rgb(21, 20, 20);
+}
+
+
+ .filter {
+    margin-top: 0.8rem;
+    text-align: center;
+    /* margin-right: 0rem; */
+    opacity: 0.7;
+    min-width: 80px;
+    flex-shrink: 0;
+  }
+
+  .filter:hover {
+    opacity: 1;
+    cursor: pointer;
+  }
+
+  .filter p {
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+  }
+
+  #filters {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow:auto;
+    gap: 1rem;
+    /* padding: 0 1rem; */
+    /* margin-top: 1rem; */
+    align-items: center;
+    flex-grow: 1;
+    /* margin-left: 0rem; */
+  }
+
+.tax-info{
+    display: none;
+}
+
+.tax-toggle{
+    border: 1px solid black;
+    border-radius: 1rem;
+    height:3rem;
+    padding:0 1rem;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    /* margin-left: auto; */
+    margin-top: -2rem;
+    flex-shrink: 0;
+}
+
+.filters-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  gap: 1rem;
+}
+
+
+  .search-btn{
+    background-color: rgb(247, 36, 36);
+    color: white;
+    border-radius: 15px;
+    padding: 0 1rem 0 1rem;
+    font-size: 0.8rem;
+          margin-right: 12.11rem;
+
+  }
+     .search-btn:hover{
+    background-color: rgb(242, 37, 37);
+    color: white;
+  }
+    .search-btn i{
+    display: inline;
+    margin-right: 0.5rem;
+  }
+    .search-inp{
+      border-radius: 15px;
+      padding: 0.5rem 1rem 0.5rem 1rem;
+      font-size: 0.86rem;
+    }
