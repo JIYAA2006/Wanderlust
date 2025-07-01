@@ -155,9 +155,9 @@ app.use("/", userRouter);
 
   // error handling middleware
 
-// app.all("*", (req, res, next) => {
-//   next(new ExpressError(404, "Page Not Found"));
-// });
+app.all("*", (req, res, next) => {
+  next(new ExpressError(404, "Page Not Found"));
+});
 
 const multer = require('multer');
 
