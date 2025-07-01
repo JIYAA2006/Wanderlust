@@ -21,7 +21,7 @@
 
   <div class="mb-3">
     Original Listing Image <br>
-    <img src="<%= originalImageUrl %>" style="max-width: 90%; height: 200px; object-fit: contain;">
+    <img src="<%= originalImageUrl %>" style="width: 40%; height: 200px; object-fit: cover;">
   </div>
 
   <div class="mb-3">
@@ -66,7 +66,7 @@ ____________________________________________________
 <form method="POST" action="/listings/<%= listing._id %>?_method=PUT" novalidate class="needs-validation"
   enctype="multipart/form-data">
   <div class="row mt-3">
-    <div class="col-8 offset-2">
+    <div class="col-8 off t-2">
   <div class="mb-3">
     <label for="title" class="form-label">Title</label>
     <input name="listing[title]" value="<%= listing.title %>" type="text" class="form-control" 

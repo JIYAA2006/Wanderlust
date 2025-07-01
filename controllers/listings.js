@@ -5,8 +5,37 @@ const geocodingClient = mbxGeocoding({ accessToken: mapToken });
 
 
 module.exports.index =  async (req, res) => {
-  
-  const allListings = await Listing.find({});
+  const { location } = req.query;
+  let allListings;
+  if (location) {
+    try {
+      const geoData = await geocodingClient.forwardGeocode({
+        query: location,
+        limit: 1
+      }).send();
+      if (!geoData.body.features.length) {
+        req.flash("error", "Invalid location");
+        return res.redirect("/listings");
+      }
+      const coordinates = geoData.body.features[0].geometry.coordinates;
+      allListings = await Listing.find({
+        geometry: {
+          $near: {
+            $geometry: {
+              type: "Point",
+              coordinates: coordinates
+            },
+            $maxDistance: 50000 // 50 km radius
+          }
+        }
+      });
+    } catch (err) {
+      req.flash("error", "Error searching by location");
+      return res.redirect("/listings");
+    }
+  } else {
+    allListings = await Listing.find({});
+  }
   res.render("listings/index.ejs", { allListings, layout: "layouts/boilerplate" });
 } ;
 
