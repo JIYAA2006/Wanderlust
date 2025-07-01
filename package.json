@@ -5,8 +5,7 @@
   "name": "major-project",
   "version": "1.0.0",
   "scripts": {
-  "start": "node app.js",
-  "install": "npm install --legacy-peer-deps"
+  "start": "node app.js"
 },
 
   "main": "index.js",
