@@ -182,6 +182,41 @@ app.use((err,req,res,next)=>{
   // res.send("something went wrong");
 });
 
+
+
+
+
+const Listing = require("./models/listing");
+app.get("/test-listings", async (req, res) => {
+  const listings = await Listing.find({});
+  res.send(listings);
+});
+
+
+
+
+
+const routes = [];
+app._router.stack.forEach(middleware => {
+  if (middleware.route) {
+    routes.push(middleware.route);
+  } else if (middleware.name === 'router') {
+    middleware.handle.stack.forEach(handler => {
+      if (handler.route) {
+        routes.push(handler.route);
+      }
+    });
+  }
+});
+
+console.log("Registered routes:");
+routes.forEach(r => console.log(`${Object.keys(r.methods)[0].toUpperCase()} ${r.path}`));
+
+
+
+
+
+
 app.listen(8080, () => {
   console.log("server is listening to port 8080");
 });
