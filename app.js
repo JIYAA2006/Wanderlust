@@ -217,6 +217,7 @@ routes.forEach(r => console.log(`${Object.keys(r.methods)[0].toUpperCase()} ${r.
 
 
 
-app.listen(8080, () => {
-  console.log("server is listening to port 8080");
+const port = process.env.PORT || 8080;
+app.listen(port, () => {
+  console.log(`server is listening to port ${port}`);
 });

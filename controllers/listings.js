@@ -65,8 +65,36 @@ module.exports.showListing = async (req, res) => {
           return res.redirect ("/listings");
       };
 
+      let mapCoordinates = listing.geometry?.coordinates;
+      if (
+        !Array.isArray(mapCoordinates) ||
+        mapCoordinates.length !== 2 ||
+        !mapCoordinates.every(Number.isFinite)
+      ) {
+        mapCoordinates = null;
+        const query = [listing.location, listing.country].filter(Boolean).join(", ");
+        if (query) {
+          try {
+            const geoData = await geocodingClient.forwardGeocode({
+              query,
+              limit: 1
+            }).send();
+            const coordinates = geoData.body.features[0]?.geometry?.coordinates;
+            if (
+              Array.isArray(coordinates) &&
+              coordinates.length === 2 &&
+              coordinates.every(Number.isFinite)
+            ) {
+              mapCoordinates = coordinates;
+            }
+          } catch (err) {
+            console.warn(`Could not resolve map location for listing ${listing.id}.`);
+          }
+        }
+      }
+
       console.log(listing);
-      res.render("listings/show.ejs", { listing, layout: "layouts/boilerplate" });
+      res.render("listings/show.ejs", { listing, mapCoordinates, layout: "layouts/boilerplate" });
 };
 
 module.exports.createListing = async (req, res , next) => {
